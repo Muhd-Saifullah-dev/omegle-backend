@@ -1,0 +1,20 @@
+{
+  "name": "socket",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start:dev": "set NODE_ENV=development && nodemon index.js",
+    "start:prod":"set NODE_ENV=production && node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "nodemon": "^3.1.11",
+    "socket.io": "^4.8.3",
+    "uuid": "^13.0.0"
+  }
+}
