@@ -20,16 +20,34 @@ io.on("connection", (socket) => {
       const partner = waitingQue.shift();
       const roomId = uuid();
       activePairs.set(socket.id, partner);
-      activePairs.set(partner.socket.id);
+      activePairs.set(partner, socket.id);
       socket.emit("matched", { roomId });
       socket.to(partner).emit("matched", { roomId });
     } else {
       waitingQue.push(socket.id);
+      socket.emit("waiting");
     }
   });
 
+  socket.on("next", () => {
+    handleLeave(socket.id);
+  });
+
+  function handleLeave(socketId) {
+    const index = waitingQue.indexOf(socketId);
+    if (index !== -1) {
+      waitingQue.splice(index, 1);
+      const partner = activePairs.get(socketId);
+      if (partner) {
+        io.to(partner).emit("partner-left");
+        activePairs.delete(socketId);
+        activePairs.delete(partner);
+      }
+    }
+  }
   socket.on("disconnect", () => {
     console.log("disconnect socket", socket.id);
+    handleLeave(socket.id)
   });
 });
 
